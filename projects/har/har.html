@@ -30,7 +30,7 @@
 
     <header>
       <h1>Low-latency human activity recognition</h1>
-      <p class="lead">4.2× faster neural-network inference with 60% less RAM.</p>
+      <p class="lead">4.2× faster neural-network inference with 60% less RAM, at a small cost of F1.</p>
       <p class="meta"><a href="https://ubi29.informatik.uni-siegen.de/usi/pdf/ubi_iwoar2026a.pdf">Paper</a> · <a href="https://github.com/thong-phn/dual-pruning-har">Code</a> — <cite>Dual-Stage Pruning for Human Activity Recognition on Microcontrollers</cite>, iWOAR, 2026</p>
     </header>
 
@@ -68,11 +68,11 @@
           </tbody>
         </table>
       </div>
-      <p class="meta"><strong>Measurement:</strong> on a physical STM32 with 8-bit weights and 16-bit activations. Pruned results are averages across cross-validation models. Inference time covers the neural network only; the frequency transform adds an estimated 1 ms or less. RAM is the network's activation buffer.</p>
+      <p class="meta"><strong>Measurement:</strong> on a physical STM32 with 8-bit weights and 16-bit activations. Inference time covers the neural network only; the frequency transform adds an estimated 1 ms or less. RAM is the network's activation buffer.</p>
     </section>
 
     <section id="firmware">
-      <h2>Firmware validation</h2>
+      <h2>Firmware &amp; validation</h2>
       <p>I wrote C code with CMSIS-DSP, that runs on the board. The DCT is built on the library's fast real FFT, and the Haar wavelet uses only integer arithmetic. A PC streams dataset samples to the board over UART, which makes inference tests reproducible.</p>
       <figure>
         <img src="hardware-components.png" width="1871" height="414" loading="lazy" alt="Four components: a PC, a UART FTDI chip, an STM32F4 board and a screen to display inference results.">
@@ -93,7 +93,7 @@
           <figcaption class="meta"><strong>Video 2. Pruned, DCT input:</strong> 26.2 ms per inference. <a href="https://youtube.com/shorts/kNbrgDRDnz8">Watch on YouTube</a></figcaption>
         </figure>
       </div>
-      <p class="meta">The display shows the inference time and predicted activity for each sample. Each clip shows a single model running on my local STM32F4 board; times differ slightly from the table above.</p>
+      <p class="meta">The display shows the inference time and predicted activity for each sample. Each clip shows a single model running on my local STM32 board.</p>
     </section>
 
     <section id="learned">

@@ -32,7 +32,7 @@
     <header>
       <h1>Polyp segmentation across hospitals</h1>
       <p class="lead">A 0.92M-parameter model beat one 9× larger on images from a hospital it had never seen.</p>
-      <p class="meta"><a href="main.pdf">Report (PDF)</a> · <a href="https://github.com/thong-phn/deeplearning-tmu">Code</a> — <cite>Polyp Segmentation with U-Net Variants: Single-Center and Multi-Center Evaluation</cite>, 2026</p>
+      <p class="meta"><a href="main.pdf">Report</a> · <a href="https://github.com/thong-phn/deeplearning-tmu">Code</a> — <cite>Polyp Segmentation: Single-Center and Multi-Center Evaluation</cite>, 2026</p>
     </header>
 
     <section id="problem">
@@ -54,22 +54,21 @@
       <h2>Results</h2>
       <p>The winner changed. ResUNet, the largest model, won on the single-center data. On the unseen center, the 0.92M depthwise model (which uses lighter, depthwise convolutions) won, with the highest Dice in all five folds. U-Net (2 conv) was the least stable, with one fold at 0.27.</p>
       <div class="table-scroll" tabindex="0" role="region" aria-label="Results table">
-        <table>
+        <table class="key-values">
           <thead>
-            <tr><th scope="col">Model</th><th scope="col">Parameters</th><th scope="col">Dice on Kvasir-SEG</th><th scope="col">Dice on unseen center (mean ± SD)</th></tr>
+            <tr><th scope="col">Model</th><th scope="col">Parameters</th><th scope="col">Dice on Kvasir-SEG</th><th scope="col">Dice on PolypGen C6 (± SD)</th></tr>
           </thead>
           <tbody>
             <tr><th scope="row">Depthwise U-Net (1 conv)</th><td>0.46M</td><td>0.711</td><td>0.522 ± 0.037</td></tr>
-            <tr><th scope="row">Depthwise U-Net (2 conv)</th><td>0.92M</td><td>0.744</td><td>0.602 ± 0.016</td></tr>
+            <tr><th scope="row">Depthwise U-Net (2 conv)</th><td>0.92M</td><td>0.744</td><td><strong>0.602 ± 0.016</strong></td></tr>
             <tr><th scope="row">U-Net (1 conv)</th><td>3.92M</td><td>0.710</td><td>0.543 ± 0.026</td></tr>
             <tr><th scope="row">Attention U-Net</th><td>4.05M</td><td>0.747</td><td>0.544 ± 0.010</td></tr>
             <tr><th scope="row">U-Net (2 conv)</th><td>7.85M</td><td>0.735</td><td>0.485 ± 0.110</td></tr>
-            <tr><th scope="row">ResUNet</th><td>8.29M</td><td>0.802</td><td>0.559 ± 0.039</td></tr>
+            <tr><th scope="row">ResUNet</th><td>8.29M</td><td><strong>0.802</strong></td><td>0.559 ± 0.039</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="meta"><strong>Reading the table:</strong> the two Dice columns use different datasets and training sets, so compare the rankings, not the gap between columns. Kvasir-SEG scores are single runs, and the middle models are too close to rank in either setting. “1 conv” and “2 conv” mean convolutions per block.</p>
-      <p class="meta">Pixel accuracy isn't shown: most pixels are background, so on the unseen center it was 0.936–0.949 for every model.</p>
+      <p class="meta"><strong>Note:</strong> blue marks the best score on each dataset. Compare models within a column, not across columns, because each column uses different images. “1 conv” and “2 conv” are the number of convolutions in each block.</p>
       <figure>
         <img src="fold-dice.svg" width="360" height="340" loading="lazy" alt="Dot plot of test Dice on the unseen center for six models, showing all five folds and the mean, sorted by mean. Depthwise U-Net with 2 convolutions is highest; U-Net with 2 convolutions is lowest, with one fold near 0.27.">
         <figcaption class="meta"><strong>Figure 1.</strong> Dice on the unseen center (C6) for each of the five folds, and the mean.</figcaption>
