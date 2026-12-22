@@ -22,6 +22,7 @@
       <p>On this page</p>
       <a href="#problem">Problem</a>
       <a href="#system">System</a>
+      <a href="#hardware">Hardware setup</a>
       <a href="#forwarder">Forwarder</a>
       <a href="#results">Results</a>
       <a href="#radio">Sharing one radio</a>
@@ -57,6 +58,18 @@
       <p>The gateway is a Raspberry Pi 3B with two USB radios: an nRF52840 dongle for Thread and an EFR32MG12 for Zigbee. It runs OpenThread Border Router (which links the Thread network to the IP network), the Paho MQTT-SN gateway in Docker (based on osaether/otbr-mqtt-sn) and Silicon Labs' Z3Gateway app for Zigbee.</p>
     </section>
 
+    <section id="hardware">
+      <h2>Hardware setup</h2>
+      <p>The network mixes chips from three vendors: Nordic nRF52840 boards for BLE and Thread, TI CC2538 boards for Thread only, and Silicon Labs EFR32MG12 boards for Zigbee.</p>
+      <figure>
+        <picture>
+          <source media="(min-width: 700px)" srcset="hardware.jpg" width="1480" height="840">
+          <img src="hardware-narrow.jpg" width="960" height="1232" loading="lazy" alt="Five labelled boards: a Raspberry Pi 3B with an nRF52840 USB dongle, an EFR32MG12 starter kit, an nRF52840 development kit, a custom nRF52840 board with a coin-cell holder, and a custom CC2538 board.">
+        </picture>
+        <figcaption class="meta"><strong>Figure 2.</strong> The boards we used. The gateway also has an EFR32MG12 attached for Zigbee, not shown on the Raspberry Pi here.</figcaption>
+      </figure>
+    </section>
+
     <section id="forwarder">
       <h2>Forwarder</h2>
       <p>The forwarder is an nRF52840 chip running dynamic multiprotocol: BLE and Thread stay connected at the same time, taking turns on one radio and antenna in short time slots. BLE has priority.</p>
@@ -73,7 +86,11 @@
 
     <section id="results">
       <h2>Results</h2>
-      <p>We measured packet reception ratio (PRR), the share of packets received, and round-trip time (RTT), the time for a message to go out and a reply to come back. Tests used 0 dBm transmit power, on-board antennas and 1000 packets each. Hardware tested: nRF52840 and TI CC2538 (Thread), and EFR32MG12 (Zigbee).</p>
+      <p>We measured packet reception ratio (PRR), the share of packets received, and round-trip time (RTT), the time for a message to go out and a reply to come back. Tests used 0 dBm transmit power, on-board antennas and 1000 packets each.</p>
+      <figure>
+        <img src="outdoor-test.jpg" width="1118" height="801" loading="lazy" alt="Outdoor test site on a lawn, with two groups of nodes marked, each labelled 10 m away, and inset close-ups of the boards.">
+        <figcaption class="meta"><strong>Figure 3.</strong> Outdoor testing. The photo shows the two-group layout, with each group about 10 m from the gateway.</figcaption>
+      </figure>
       <p>Outdoors, with almost no obstacles, we placed nodes in a line and sent 64-byte pings from the gateway. Each extra node added a hop. Nodes alternated between Thread-only CC2538 and multiprotocol nRF52840.</p>
       <div class="table-scroll" tabindex="0" role="region" aria-label="Results table">
         <table>
@@ -90,12 +107,7 @@
         </table>
       </div>
       <ul>
-        <li><strong>In a house</strong> (brick walls about 10 cm thick and furniture, 1–2 hops, up to 10 m): PRR 90–98%, RTT 15.1–34.1 ms. The same layout without obstacles gave 99–100% and 13.4–15.6 ms.
-          <figure>
-            <img src="outdoor-test.jpg" width="1118" height="801" loading="lazy" alt="Outdoor test site on a lawn, with two groups of nodes marked, each labelled 10 m away, and inset close-ups of the boards.">
-            <figcaption class="meta"><strong>Figure 2.</strong> The obstacle-free run: two groups of nodes, each about 10 m from the gateway.</figcaption>
-          </figure>
-        </li>
+        <li><strong>In a house</strong> (brick walls about 10 cm thick and furniture, 1–2 hops, up to 10 m): PRR 90–98%, RTT 15.1–34.1 ms. The same layout without obstacles (Figure 3) gave 99–100% and 13.4–15.6 ms.</li>
         <li><strong>Remote control over MQTT</strong> (QoS 1, 1 packet per second): Thread reached 94% PRR with 350 ms RTT, and Zigbee 92% with 360 ms. These depend mostly on internet speed.</li>
         <li><strong>Local path indoors:</strong> phone to forwarder at 5 m, 100% PRR. Forwarder to Thread node at 10 m through a brick wall, 96% PRR.</li>
       </ul>
@@ -106,7 +118,7 @@
       <p>While BLE is using the radio, Thread or Zigbee has to wait, and packets get lost. We stress-tested this separately, so the numbers are not directly comparable with those above: nodes 10 m apart, in line of sight, with another device sending a BLE packet every 100 ms. Without retransmissions, PRR on the Thread/Zigbee link was only 65.7% while the shared-radio node held a BLE connection, and 80.2% while it looked for one and received advertising packets.</p>
       <figure>
         <img src="radio-sharing.svg" width="360" height="340" loading="lazy" alt="Bar chart of Thread/Zigbee packet reception ratio. BLE connected: 65.7% without retransmissions, 100% with. BLE advertising: 80.2% without, 100% with.">
-        <figcaption class="meta"><strong>Figure 3.</strong> PRR of the Thread/Zigbee link under constant BLE connection or advertising traffic, with and without retransmissions.</figcaption>
+        <figcaption class="meta"><strong>Figure 4.</strong> PRR of the Thread/Zigbee link under constant BLE connection or advertising traffic, with and without retransmissions.</figcaption>
       </figure>
       <p>Retransmissions (resending lost packets) brought PRR to 100% in both cases, but they cost throughput. In one benchmark log, with BLE connected, throughput fell from 5 to 3 kbps with retransmissions.</p>
     </section>
