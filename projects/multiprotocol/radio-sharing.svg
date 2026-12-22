@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="340" viewBox="0 0 360 340" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#18181b">
+<title>Packet reception ratio of the Thread/Zigbee link, without and with retransmissions.</title>
+<defs><marker id="a-th" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d4ed8"/></marker><marker id="a-ble" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3b82f6"/></marker><marker id="a-mq" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#71717a"/></marker><marker id="a-zb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b45309"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="8" y="20" font-size="14" font-weight="700">Packet reception ratio (PRR)</text>
+<text x="8" y="39" font-size="13" fill="#52525b">of the Thread/Zigbee link</text>
+<text x="8" y="70" font-size="14" font-weight="700">BLE connected</text>
+<text x="8" y="94" font-size="13">Without retransmissions</text>
+<rect x="8" y="100" width="177.4" height="16" rx="2" fill="#a1a1aa"/>
+<text x="193.4" y="113" font-size="13">65.7%</text>
+<text x="8" y="136" font-size="13">With retransmissions</text>
+<rect x="8" y="142" width="270.0" height="16" rx="2" fill="#1d4ed8"/>
+<text x="286.0" y="155" font-size="13">100%</text>
+<text x="8" y="194" font-size="14" font-weight="700">BLE advertising</text>
+<text x="8" y="218" font-size="13">Without retransmissions</text>
+<rect x="8" y="224" width="216.5" height="16" rx="2" fill="#a1a1aa"/>
+<text x="232.5" y="237" font-size="13">80.2%</text>
+<text x="8" y="260" font-size="13">With retransmissions</text>
+<rect x="8" y="266" width="270.0" height="16" rx="2" fill="#1d4ed8"/>
+<text x="286.0" y="279" font-size="13">100%</text>
+<path d="M8 310H278M8 310v5M143 310v5M278 310v5" stroke="#a1a1aa" fill="none"/>
+<text x="8" y="329" font-size="12" fill="#52525b">0%</text>
+<text x="143" y="329" font-size="12" fill="#52525b" text-anchor="middle">50%</text>
+<text x="278" y="329" font-size="12" fill="#52525b" text-anchor="middle">100%</text>
+</svg>

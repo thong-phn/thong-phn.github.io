@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="436" viewBox="0 0 760 436" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#18181b">
+<title>System topology: a phone reaches Thread and Zigbee nodes remotely through an MQTT broker and gateway, or reaches Thread nodes locally over BLE through a forwarder.</title>
+<defs><marker id="a-th" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d4ed8"/></marker><marker id="a-ble" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3b82f6"/></marker><marker id="a-mq" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#71717a"/></marker><marker id="a-zb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b45309"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<rect x="590" y="14" width="158" height="132" rx="10" fill="#fafafa" stroke="#d4d4d8" stroke-width="1"/>
+<rect x="294" y="232" width="454" height="166" rx="10" fill="#fafafa" stroke="#d4d4d8" stroke-width="1"/>
+<rect x="312" y="34" width="246" height="168" rx="8" fill="#fff" stroke="#18181b" stroke-width="1.5"/>
+<path d="M45 128V76H142" fill="none" stroke="#71717a" stroke-dasharray="14 6" stroke-width="3.5" marker-end="url(#a-mq)"/>
+<path d="M232 76H310" fill="none" stroke="#71717a" stroke-dasharray="14 6" stroke-width="3.5" marker-end="url(#a-mq)"/>
+<path d="M549 80H599" fill="none" stroke="#b45309" stroke-dasharray="9 4 2 4" stroke-width="3.5" marker-end="url(#a-zb)"/>
+<path d="M549 164H640V250" fill="none" stroke="#1d4ed8" stroke-width="3.5" marker-end="url(#a-th)"/>
+<path d="M614 80L662 58L722 84L678 116L614 80M662 58L678 116" fill="none" stroke="#b45309" stroke-dasharray="9 4 2 4" stroke-width="2"/>
+<path d="M510 312L640 266L692 344L510 312" fill="none" stroke="#1d4ed8" stroke-width="2"/>
+<path d="M45 204V312H316" fill="none" stroke="#3b82f6" stroke-dasharray="5 5" stroke-width="4.5" marker-end="url(#a-ble)"/>
+<path d="M379 312H495" fill="none" stroke="#1d4ed8" stroke-width="3.5" marker-end="url(#a-th)"/>
+<rect x="25" y="130" width="40" height="70" rx="8" fill="#fff" stroke="#18181b" stroke-width="2.5"/><rect x="31" y="139" width="28" height="46" rx="2" fill="#e4e4e7"/><circle cx="45" cy="192" r="3" fill="#18181b"/>
+<text x="73" y="170" font-size="14" font-weight="700">Phone</text>
+<path transform="translate(146,50)" d="M20 48C8 48 1 41 1 32C1 24 7 18 15 18C16 8 26 1 37 1C47 1 55 7 58 15C72 13 83 21 83 32C83 42 75 48 64 48Z" fill="#f4f4f5" stroke="#71717a" stroke-width="2"/>
+<text x="188" y="120" font-size="13" text-anchor="middle">MQTT broker (cloud)</text>
+<text x="324" y="110" font-size="15" font-weight="700">Gateway</text>
+<text x="324" y="130" font-size="13">Raspberry</text>
+<text x="324" y="147" font-size="13">Pi 3B</text>
+<rect x="418" y="52" width="130" height="56" rx="6" fill="#fffbeb" stroke="#b45309" stroke-width="2"/><text x="483.0" y="76.0" font-size="13" font-weight="700" text-anchor="middle">Zigbee radio</text><text x="483.0" y="94.0" font-size="12.5" text-anchor="middle">EFR32MG12</text>
+<rect x="418" y="136" width="130" height="56" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/><text x="483.0" y="160.0" font-size="13" font-weight="700" text-anchor="middle">Thread radio</text><text x="483.0" y="178.0" font-size="12.5" text-anchor="middle">nRF52840 dongle</text>
+<path d="M614 68L626 80L614 92L602 80Z" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+<path d="M662 46L674 58L662 70L650 58Z" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+<path d="M722 72L734 84L722 96L710 84Z" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+<path d="M678 104L690 116L678 128L666 116Z" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+<text x="738" y="35" font-size="13" font-weight="700" fill="#b45309" text-anchor="end">Zigbee mesh</text>
+<circle cx="348" cy="312" r="24" fill="#1d4ed8"/><circle cx="348" cy="312" r="29" fill="none" stroke="#1d4ed8" stroke-width="2"/>
+<text x="348" y="361" font-size="14" font-weight="700" fill="#1d4ed8" text-anchor="middle">Forwarder</text>
+<text x="348" y="379" font-size="13" text-anchor="middle">BLE + Thread</text>
+<circle cx="510" cy="312" r="14" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>
+<text x="510" y="347" font-size="13" text-anchor="middle">Thread node</text>
+<circle cx="640" cy="266" r="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>
+<circle cx="692" cy="344" r="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>
+<text x="738" y="386" font-size="13" font-weight="700" fill="#1d4ed8" text-anchor="end">Thread mesh</text>
+<text x="10" y="24" font-size="15" font-weight="700">Remote: over the internet (MQTT)</text>
+<text x="10" y="343" font-size="15" font-weight="700">Local: no internet or</text>
+<text x="10" y="362" font-size="15" font-weight="700">gateway needed</text>
+<text x="10" y="381" font-size="15" font-weight="700">(BLE to Thread)</text>
+<path d="M70 420h38" fill="none" stroke="#71717a" stroke-dasharray="14 6" stroke-width="3.5"/><text x="116" y="424.5" font-size="13">MQTT (internet)</text>
+<path d="M260 420h38" fill="none" stroke="#3b82f6" stroke-dasharray="5 5" stroke-width="3.5"/><text x="306" y="424.5" font-size="13">BLE</text>
+<path d="M370 420h38" fill="none" stroke="#1d4ed8" stroke-width="3.5"/><text x="416" y="424.5" font-size="13">Thread</text>
+<path d="M510 420h38" fill="none" stroke="#b45309" stroke-dasharray="9 4 2 4" stroke-width="3.5"/><text x="556" y="424.5" font-size="13">Zigbee</text>
+</svg>

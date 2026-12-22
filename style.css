@@ -20,6 +20,7 @@ body {
 
 a { color: var(--link); }
 a:hover { color: var(--link-hover); }
+a.plain-link { color: inherit; }
 
 h1, h2, h3, p, dl, dd { margin: 0; }
 h1, h2 { font-family: var(--heading); }

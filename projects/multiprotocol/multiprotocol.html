@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Multiprotocol smart-home network – Thomas Phan</title>
+  <meta name="description" content="A smart-home network that lets a phone control Thread devices over Bluetooth when the internet is down, using one chip that runs both protocols.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;display=swap">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+  <div class="page case-study">
+    <nav>
+      <span class="brand">Thomas Phan</span>
+      <a href="../../index.html">← Back to portfolio</a>
+    </nav>
+
+    <nav class="toc" aria-label="On this page">
+      <p>On this page</p>
+      <a href="#problem">Problem</a>
+      <a href="#system">System</a>
+      <a href="#forwarder">Forwarder</a>
+      <a href="#results">Results</a>
+      <a href="#radio">Sharing one radio</a>
+      <a href="#learned">What I learned</a>
+      <a href="#next-time">Next time</a>
+    </nav>
+
+    <header>
+      <h1>Multiprotocol smart-home network</h1>
+      <p class="lead">Control Thread smart-home devices from a phone, even when the internet is down.</p>
+      <p class="meta"><a href="https://github.com/thong-phn/bachelor-thesis/blob/main/Slide/Paper.pdf">Paper</a> · <a href="https://github.com/thong-phn/bachelor-thesis">Code</a> — Bachelor's thesis, 2022 · with Thu Nguyen</p>
+    </header>
+
+    <section id="problem">
+      <h2>Problem</h2>
+      <p>Many smart-home devices use Thread or Zigbee: low-power mesh networks, where devices pass messages along for each other. Phones have Bluetooth Low Energy (BLE), a short-range radio, but in 2022 they generally had no Thread or Zigbee radio. They reach these devices through a gateway, a box that bridges the two sides. If the gateway or the internet goes down, the user loses control.</p>
+    </section>
+
+    <section id="system">
+      <h2>System</h2>
+      <p>The system gives the phone two ways to reach a device:</p>
+      <ul>
+        <li><strong>Remote:</strong> the phone sends a command to an MQTT broker in the cloud (MQTT is a publish/subscribe messaging protocol). The gateway passes it on to a Thread or Zigbee node.</li>
+        <li><strong>Local, with no internet or gateway:</strong> the phone talks BLE to a forwarder node, which passes the command to a Thread node using CoAP, a lightweight request protocol for small devices. This path works with Thread only.</li>
+      </ul>
+      <figure>
+        <picture>
+          <source media="(min-width: 700px)" srcset="topology.svg" width="760" height="436">
+          <img src="topology-narrow.svg" width="360" height="712" alt="Diagram of two control paths. Remote: phone to cloud MQTT broker, to gateway, to a Thread or Zigbee node. Local: phone over BLE to a forwarder node, then CoAP over Thread to a Thread node.">
+        </picture>
+        <figcaption class="meta"><strong>Figure 1.</strong> The remote path goes through the cloud and gateway. The local path needs neither.</figcaption>
+      </figure>
+      <p>The gateway is a Raspberry Pi 3B with two USB radios: an nRF52840 dongle for Thread and an EFR32MG12 for Zigbee. It runs OpenThread Border Router (which links the Thread network to the IP network), the Paho MQTT-SN gateway in Docker (based on osaether/otbr-mqtt-sn) and Silicon Labs' Z3Gateway app for Zigbee.</p>
+    </section>
+
+    <section id="forwarder">
+      <h2>Forwarder</h2>
+      <p>The forwarder is an nRF52840 chip running dynamic multiprotocol: BLE and Thread stay connected at the same time, taking turns on one radio and antenna in short time slots. BLE has priority.</p>
+      <p>We started from Nordic's BLE/Thread template, in which the two protocols do not talk to each other. We bridged them with a BLE GATT service modelled on Nordic's UART service (the data interface the phone reads and writes) and CoAP functions. Our Android app uses it like this:</p>
+      <ol>
+        <li>The app scans for forwarders, filtering by the service's ID (UUID).</li>
+        <li>The phone writes “discover” to the forwarder.</li>
+        <li>The forwarder multicasts a CoAP request, one message addressed to many nodes.</li>
+        <li>Thread nodes reply with their IPv6 addresses, and the forwarder notifies the phone.</li>
+        <li>The phone sends a command to a chosen address.</li>
+      </ol>
+      <p>The app can switch an LED, our demo load, or send 1000 test packets. End nodes drop BLE and sleep between events to save power.</p>
+    </section>
+
+    <section id="results">
+      <h2>Results</h2>
+      <p>We measured packet reception ratio (PRR), the share of packets received, and round-trip time (RTT), the time for a message to go out and a reply to come back. Tests used 0 dBm transmit power, on-board antennas and 1000 packets each. Hardware tested: nRF52840 and TI CC2538 (Thread), and EFR32MG12 (Zigbee).</p>
+      <p>Outdoors, with almost no obstacles, we placed nodes in a line and sent 64-byte pings from the gateway. Each extra node added a hop. Nodes alternated between Thread-only CC2538 and multiprotocol nRF52840.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Results table">
+        <table>
+          <thead>
+            <tr><th scope="col">Hops</th><th scope="col">PRR</th><th scope="col">RTT</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">1<span class="change">10 m</span></th><td>100%</td><td>14.23 ms</td></tr>
+            <tr><th scope="row">2<span class="change">20 m</span></th><td>100%</td><td>19.43 ms</td></tr>
+            <tr><th scope="row">3<span class="change">30 m</span></th><td>99%</td><td>25.12 ms</td></tr>
+            <tr><th scope="row">4<span class="change">40 m</span></th><td>98%</td><td>28.38 ms</td></tr>
+            <tr><th scope="row">5<span class="change">50 m</span></th><td>96%</td><td>35.94 ms</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li><strong>In a house</strong> (brick walls about 10 cm thick and furniture, 1–2 hops, up to 10 m): PRR 90–98%, RTT 15.1–34.1 ms. The same layout without obstacles gave 99–100% and 13.4–15.6 ms.
+          <figure>
+            <img src="outdoor-test.jpg" width="1118" height="801" loading="lazy" alt="Outdoor test site on a lawn, with two groups of nodes marked, each labelled 10 m away, and inset close-ups of the boards.">
+            <figcaption class="meta"><strong>Figure 2.</strong> The obstacle-free run: two groups of nodes, each about 10 m from the gateway.</figcaption>
+          </figure>
+        </li>
+        <li><strong>Remote control over MQTT</strong> (QoS 1, 1 packet per second): Thread reached 94% PRR with 350 ms RTT, and Zigbee 92% with 360 ms. These depend mostly on internet speed.</li>
+        <li><strong>Local path indoors:</strong> phone to forwarder at 5 m, 100% PRR. Forwarder to Thread node at 10 m through a brick wall, 96% PRR.</li>
+      </ul>
+    </section>
+
+    <section id="radio">
+      <h2>Sharing one radio</h2>
+      <p>While BLE is using the radio, Thread or Zigbee has to wait, and packets get lost. We stress-tested this separately, so the numbers are not directly comparable with those above: nodes 10 m apart, in line of sight, with another device sending a BLE packet every 100 ms. Without retransmissions, PRR on the Thread/Zigbee link was only 65.7% while the shared-radio node held a BLE connection, and 80.2% while it looked for one and received advertising packets.</p>
+      <figure>
+        <img src="radio-sharing.svg" width="360" height="340" loading="lazy" alt="Bar chart of Thread/Zigbee packet reception ratio. BLE connected: 65.7% without retransmissions, 100% with. BLE advertising: 80.2% without, 100% with.">
+        <figcaption class="meta"><strong>Figure 3.</strong> PRR of the Thread/Zigbee link under constant BLE connection or advertising traffic, with and without retransmissions.</figcaption>
+      </figure>
+      <p>Retransmissions (resending lost packets) brought PRR to 100% in both cases, but they cost throughput. In one benchmark log, with BLE connected, throughput fell from 5 to 3 kbps with retransmissions.</p>
+    </section>
+
+    <section id="learned">
+      <h2>What I learned</h2>
+      <ul>
+        <li><strong>Sharing one radio costs packets.</strong> Retransmissions recovered them, at a cost in throughput.</li>
+        <li><strong>The forwarder should be mains powered.</strong> It drew 215 µA on average, about 5 times the 42 µA of an end node. On a 200 mAh coin cell, that means about 36 days, against about 190 for an end node. These are estimates; we did not run batteries down.</li>
+      </ul>
+    </section>
+
+    <section id="next-time">
+      <h2>Next time</h2>
+      <ul>
+        <li><strong>Bluetooth Mesh:</strong> add it as another protocol.</li>
+        <li><strong>More hardware:</strong> test on other chips and boards.</li>
+        <li><strong>Real devices:</strong> add sensors and actuators.</li>
+      </ul>
+    </section>
+
+  </div>
+</body>
+</html>
