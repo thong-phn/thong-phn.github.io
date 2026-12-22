@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thomas Phan</title>
+  <meta name="description" content="Thomas Phan, ECE PhD student at Toronto Metropolitan University, seeking a Summer 2027 internship in embedded firmware, silicon validation or edge AI.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;display=swap">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+    <nav>
+      <span class="brand">Portfolio</span>
+      <div class="nav-links">
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+
+    <header class="intro">
+      <div class="intro-text">
+        <h1>Thomas Phan</h1>
+        <p class="tagline">Seeking a Summer 2027 internship in embedded firmware, silicon validation or (biomedical) edge AI</p>
+        <p class="lead">ECE PhD student @ TMU. Previously, at SEGGER and Ampere Computing.</p>
+        <p class="muted">Toronto, ON, Canada</p>
+        <div class="actions">
+          <a class="button" href="docs/thomas-phan-resume.pdf">Resume (PDF)</a>
+          <a href="mailto:thomas.qphan1@gmail.com">Email</a>
+          <a href="https://github.com/thong-phn">GitHub</a>
+          <a href="https://linkedin.com/in/thong-phn">LinkedIn</a>
+        </div>
+      </div>
+      <div class="avatar">Avatar</div>
+    </header>
+
+    <section id="projects" class="section projects">
+      <h2>Project Showcase</h2>
+      <div class="project">
+        <h3><a href="projects/har/har.html">Low-Latency Human Activity Recognition</a></h3>
+        <p class="muted">Made neural-network inference 4.2× faster with 60% less RAM on a $5 microcontroller, by pruning both the model and its input.</p>
+        <p class="project-link"><a href="https://github.com/thong-phn/dual-pruning-har">Code</a></p>
+      </div>
+      <div class="project">
+        <h3>Digital Stethoscope</h3>
+        <p class="muted">Classifying normal/abnormal mixed body sounds directly on a microcontroller, deployed with ExecuTorch. Write-up in progress.</p>
+      </div>
+    </section>
+
+    <section id="education" class="section">
+      <h2>Education</h2>
+      <div class="row">
+        <div class="degree">
+          <span>PhD, Toronto Metropolitan University</span>
+          <p class="muted"><strong>Research focus:</strong> compact representations of biomedical ML/AI models that are small enough to run on embedded hardware.</p>
+          <p class="muted"><strong>Funding:</strong> Canada Impact+ Doctoral Research Training Award</p>
+        </div>
+        <span class="muted">2026 – present</span>
+      </div>
+      <div class="row">
+        <div class="degree">
+          <span>Master's, University of Siegen, Germany</span>
+          <p class="muted"><strong>Funding:</strong> Erasmus Mundus Scholarship (fully funded)</p>
+        </div>
+        <span class="muted">2024 – 2026</span>
+      </div>
+      <div class="row">
+        <span>Bachelor's, Ho Chi Minh University of Technology, Vietnam</span><span class="muted">2018 – 2022</span>
+      </div>
+    </section>
+
+    <section id="experience" class="section experience">
+      <h2>Experience</h2>
+      <div class="row">
+        <div>
+          <h3>SEGGER Microcontroller</h3>
+          <p class="muted">Embedded Firmware &amp; Validation Intern · Germany</p>
+        </div>
+        <span class="muted">Sep 2025 – Dec 2025</span>
+      </div>
+      <div class="row">
+        <div>
+          <h3>Google Summer of Code · The Linux Foundation</h3>
+          <p class="muted">Firmware Engineer Contributor · Remote</p>
+        </div>
+        <span class="muted">Apr 2025 – Sep 2025</span>
+      </div>
+      <div class="row">
+        <div>
+          <h3>Ampere Computing</h3>
+          <p class="muted">Silicon Validation Engineer · Vietnam</p>
+        </div>
+        <span class="muted">Aug 2022 – Aug 2024</span>
+      </div>
+      <div class="row">
+        <div>
+          <h3>FPT Software</h3>
+          <p class="muted">Embedded Firmware Intern · Vietnam</p>
+        </div>
+        <span class="muted">Jun 2022 – Aug 2022</span>
+      </div>
+    </section>
+
+    <section id="publications" class="section">
+      <h2>Publications</h2>
+      <div class="row">
+        <div class="degree">
+          <h3><a href="https://ubi29.informatik.uni-siegen.de/usi/pdf/ubi_iwoar2026a.pdf">Dual-Stage Pruning for Human Activity Recognition on Microcontrollers</a></h3>
+          <p class="muted"><strong>QT Phan</strong>, K Van Laerhoven</p>
+        </div>
+        <span class="muted">2026</span>
+      </div>
+    </section>
+
+    <section id="skills" class="section">
+      <h2>Skills</h2>
+      <dl class="skills">
+        <div><dt>Languages</dt><dd>C, C++, Assembly, Python, Bash</dd></div>
+        <div><dt>ML/AI</dt><dd>TensorFlow, PyTorch</dd></div>
+        <div><dt>ML tracking</dt><dd>Weights &amp; Biases (W&amp;B), MLflow</dd></div>
+        <div><dt>HPC</dt><dd>Slurm</dd></div>
+        <div><dt>Operating systems</dt><dd>FreeRTOS, Zephyr RTOS, Linux</dd></div>
+        <div><dt>MCUs &amp; SoCs</dt><dd>Arm Cortex-M (STM32, nRF52), PIC24/PIC32, Infineon PSoC, ESP32, NXP DSP, Arm64 SoCs</dd></div>
+        <div><dt>Firmware</dt><dd>Bare-metal, bootloaders, BLE OTA updates, TFLite Micro, ExecuTorch</dd></div>
+        <div><dt>Interfaces</dt><dd>SPI, I2C, UART, JTAG/SWD, DDR4/DDR5</dd></div>
+        <div><dt>Agentic development</dt><dd>Claude, Gemini, DeepSeek</dd></div>
+        <div><dt>Tools</dt><dd>J-Link, GDB, oscilloscopes, logic analyzers, Git</dd></div>
+      </dl>
+    </section>
+
+    <section id="references" class="section">
+      <h2>References</h2>
+      <div class="row">
+        <div>
+          <h3>Prof. Kristof Van Laerhoven</h3>
+          <p class="muted">University of Siegen, Germany</p>
+        </div>
+        <a href="mailto:kvl@eti.uni-siegen.de">kvl@eti.uni-siegen.de</a>
+      </div>
+      <div class="row">
+        <div>
+          <h3>Dr. Vo-Que Son</h3>
+          <p class="muted">Ho Chi Minh City University of Technology, Vietnam</p>
+        </div>
+        <a href="mailto:sonvq@hcmut.edu.vn">sonvq@hcmut.edu.vn</a>
+      </div>
+    </section>
+
+    <footer id="contact" class="section">
+      <h2>Contact</h2>
+      <p><a href="mailto:thomas.qphan1@gmail.com">thomas.qphan1@gmail.com</a> · <a href="https://github.com/thong-phn">GitHub</a> · <a href="https://linkedin.com/in/thong-phn">LinkedIn</a> · <a href="https://scholar.google.ca/citations?user=b0hBn40AAAAJ&amp;hl=en">Google Scholar</a></p>
+    </footer>
+  </div>
+</body>
+</html>

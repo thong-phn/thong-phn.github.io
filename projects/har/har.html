@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Low-latency activity recognition – Thomas Phan</title>
+  <meta name="description" content="Human activity recognition on a Cortex-M4 microcontroller, with 4.2× faster neural-network inference from pruning both the model and its input.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;display=swap">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+  <div class="page case-study">
+    <nav>
+      <span class="brand">Thomas Phan</span>
+      <a href="../../index.html">← Back to portfolio</a>
+    </nav>
+
+    <nav class="toc" aria-label="On this page">
+      <p>On this page</p>
+      <a href="#problem">Problem</a>
+      <a href="#model-compression">Model compression</a>
+      <a href="#results">Results</a>
+      <a href="#firmware">Firmware &amp; validation</a>
+      <a href="#learned">What I learned</a>
+      <a href="#next-time">What I would do next time</a>
+    </nav>
+
+    <header>
+      <h1>Low-latency human activity recognition</h1>
+      <p class="lead">4.2× faster neural-network inference with 60% less RAM.</p>
+      <p class="meta"><a href="https://ubi29.informatik.uni-siegen.de/usi/pdf/ubi_iwoar2026a.pdf">Paper</a> · <a href="https://github.com/thong-phn/dual-pruning-har">Code</a> — <cite>Dual-Stage Pruning for Human Activity Recognition on Microcontrollers</cite>, International Workshop on Sensor-based Activity Recognition and Artificial Intelligence, 2026</p>
+    </header>
+
+    <section id="problem">
+      <h2>Problem</h2>
+      <p>Wearables have little memory and battery to spare. Most compression shrinks the model but still feeds it the raw signal, although human movement is mostly low-frequency.</p>
+    </section>
+
+    <section id="model-compression">
+      <h2>Model compression</h2>
+      <p>The model is a small convolutional network that reads 2 to 2.6 seconds of sensor data at a time. We first convert each window from a signal over time into its frequencies, using a Discrete Cosine Transform (DCT) for daily activities or Integer Haar wavelet (IHW) for outdoor sport. Then we shrink the system in two stages:</p>
+      <ol>
+        <li><strong>Input pruning</strong> removes the frequencies the model doesn't need. About 40–50% of the input remains.
+          <figure>
+            <img src="frequency-mask.svg" width="547" height="275" alt="Grid of kept and dropped frequencies across 21 cross-validation models. Low frequencies are almost always kept; higher ones are kept only occasionally.">
+            <figcaption class="meta"><strong>Figure 1.</strong> Input pruning keeps nearly everything below 5 Hz and little above 15 Hz. Blue marks kept frequencies.</figcaption>
+          </figure>
+        </li>
+        <li><strong>Channel pruning</strong> removes the network filters that contribute least. About half the parameters remain.</li>
+      </ol>
+      <p>Both stages choose what to remove in the same way. During training, each input frequency, and each filter after the first convolution block, gets an on/off switch, and the model pays a small penalty for each one it keeps on. It learns to keep only what helps accuracy (the switches are trained with Gumbel-Softmax).</p>
+    </section>
+
+    <section id="results">
+      <h2>Results</h2>
+      <p>Tested on two public datasets: UCI-HAR and WEAR.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Results table">
+        <table>
+          <thead>
+            <tr><th scope="col">Dataset</th><th scope="col">Inference time</th><th scope="col">RAM</th><th scope="col">ROM (flash)</th><th scope="col">Macro F1</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">UCI-HAR<span class="change">DCT input</span></th><td>104.5 → 24.7 ms<span class="change">4.2× faster</span></td><td>28.2 → 11.2 KB<span class="change">60% less</span></td><td>161.7 → 86.0 KB<span class="change">47% less</span></td><td>92.6 → 90.3%<span class="change">−2.3 points</span></td></tr>
+            <tr><th scope="row">WEAR<span class="change">IHW input</span></th><td>80.9 → 23.1 ms<span class="change">3.5× faster</span></td><td>22.9 → 10.8 KB<span class="change">53% less</span></td><td>162.3 → 91.7 KB<span class="change">43% less</span></td><td>72.1 → 71.9%<span class="change">−0.2 points</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="meta"><strong>Measurement:</strong> on a physical STM32 with 8-bit weights and 16-bit activations. Pruned results are averages across cross-validation models. Inference time covers the neural network only; the frequency transform adds an estimated 1 ms or less. RAM is the network's activation buffer.</p>
+    </section>
+
+    <section id="firmware">
+      <h2>Firmware validation</h2>
+      <p>I wrote C code with CMSIS-DSP, that runs on the board. The DCT is built on the library's fast real FFT, and the Haar wavelet uses only integer arithmetic. A PC streams dataset samples to the board over UART, which makes inference tests reproducible.</p>
+      <figure>
+        <img src="hardware-components.png" width="1871" height="414" loading="lazy" alt="Four components: a PC, a UART FTDI chip, an STM32F4 board and a screen to display inference results.">
+        <img src="hardware-photo.jpg" width="420" height="590" loading="lazy" alt="The real setup: an STM32F4 board and a red FTDI adapter wired to a small display on a breadboard. The display reads: inference 102.468 ms, predicted class standing.">
+        <figcaption class="meta"><strong>Figure 2.</strong> Hardware setup. The PC sends test data through the UART adapter to the STM32, and the display shows the result. The photo shows the baseline model running.</figcaption>
+      </figure>
+      <figure>
+        <a href="pipeline-device.png"><img src="pipeline-device.png" width="1835" height="591" loading="lazy" alt="Two pipelines. Typical: the PC streams accelerometer and gyroscope test data over UART, then the microcontroller prepares input buffers, runs the network and fills output buffers. Proposed: the microcontroller also applies a domain transform before preparing the input buffers."></a>
+        <figcaption class="meta"><strong>Figure 3.</strong> The PC only streams test data. The transform and the network run on the microcontroller.</figcaption>
+      </figure>
+      <div class="videos">
+        <figure>
+          <iframe src="https://www.youtube-nocookie.com/embed/HuOR4WbKOjA?playsinline=1&amp;rel=0" title="Video: unpruned baseline model running on the board" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+          <figcaption class="meta"><strong>Video 1. Baseline, unpruned:</strong> 102.5 ms per inference. <a href="https://youtube.com/shorts/HuOR4WbKOjA">Watch on YouTube</a></figcaption>
+        </figure>
+        <figure>
+          <iframe src="https://www.youtube-nocookie.com/embed/kNbrgDRDnz8?playsinline=1&amp;rel=0" title="Video: pruned DCT model running on the board" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+          <figcaption class="meta"><strong>Video 2. Pruned, DCT input:</strong> 26.2 ms per inference. <a href="https://youtube.com/shorts/kNbrgDRDnz8">Watch on YouTube</a></figcaption>
+        </figure>
+      </div>
+      <p class="meta">The display shows the inference time and predicted activity for each sample. Each clip shows a single model running on my local STM32F4 board; times differ slightly from the table above.</p>
+    </section>
+
+    <section id="learned">
+      <h2>What I learned</h2>
+      <p>The two stages save different things. Channel pruning cut ROM by 47%, because ROM holds the model's weights, but it cut RAM by only 16%, because RAM depends mostly on the size of the data flowing through the network. Pruning the input too brought the RAM saving to 60%, with no further change in ROM.</p>
+      <figure>
+        <picture>
+          <source media="(min-width: 700px)" srcset="stages-wide.svg" width="760" height="166">
+          <img src="stages.svg" width="360" height="494" alt="Bar chart. Inference time: 104.5 ms unpruned, 62.3 ms with channel pruning only, 24.7 ms with input and channel pruning. RAM: 28.2 KB, 23.6 KB and 11.2 KB. ROM: 161.7 KB, 85.9 KB and 86.0 KB.">
+        </picture>
+        <figcaption class="meta"><strong>Figure 4.</strong> UCI-HAR with DCT input, on the STM32. Without pruning, time, RAM and ROM are the same as with raw input.</figcaption>
+      </figure>
+    </section>
+
+    <section id="next-time">
+      <h2>What I would do next time</h2>
+      <ul>
+        <li><strong>Live testing:</strong> move from recorded datasets to a real wearable, and measure energy use as well as time and memory.</li>
+        <li><strong>Robustness:</strong> test with sensor noise and changes in how the device is worn.</li>
+        <li><strong>On-sensor processing:</strong> move preprocessing and input pruning onto the sensor itself, to take work off the microcontroller.</li>
+      </ul>
+    </section>
+
+  </div>
+</body>
+</html>
