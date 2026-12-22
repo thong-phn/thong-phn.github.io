@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 340" width="360" height="340" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#18181b" role="img">
+<title>Test Dice per fold for six models, with the five-fold mean; Depthwise U-Net (2 conv) has the highest mean, 0.602</title>
+<rect width="100%" height="100%" fill="#fafafa"/>
+<circle cx="14" cy="14" r="3.5" fill="#71717a"/><text x="24" y="18.5" font-size="12" fill="#52525b">one fold</text>
+<rect x="96" y="5" width="3" height="18" rx="1.5" fill="#18181b"/><text x="106" y="18.5" font-size="12" fill="#52525b">mean of five folds</text>
+<rect x="0" y="34" width="360" height="44" fill="#eff6ff"/>
+<path d="M14 34V298" stroke="#e4e4e7"/>
+<path d="M70 34V298" stroke="#e4e4e7"/>
+<path d="M126 34V298" stroke="#e4e4e7"/>
+<path d="M182 34V298" stroke="#e4e4e7"/>
+<path d="M238 34V298" stroke="#e4e4e7"/>
+<path d="M294 34V298" stroke="#e4e4e7"/>
+<text x="8" y="49" stroke="#eff6ff" stroke-width="3" paint-order="stroke" font-weight="700" fill="#1d4ed8">Depthwise U-Net (2 conv)</text>
+<rect x="237.6" y="53" width="3" height="24" rx="1.5" fill="#1d4ed8"/>
+<circle cx="226.2" cy="65" r="3.5" fill="#1d4ed8" stroke="#fafafa" stroke-width="1"/>
+<circle cx="230.7" cy="59" r="3.5" fill="#1d4ed8" stroke="#fafafa" stroke-width="1"/>
+<circle cx="244.2" cy="65" r="3.5" fill="#1d4ed8" stroke="#fafafa" stroke-width="1"/>
+<circle cx="245.8" cy="59" r="3.5" fill="#1d4ed8" stroke="#fafafa" stroke-width="1"/>
+<circle cx="249.2" cy="71" r="3.5" fill="#1d4ed8" stroke="#fafafa" stroke-width="1"/>
+<text x="352" y="69.5" text-anchor="end" font-weight="700" fill="#1d4ed8">0.602</text>
+<text x="8" y="93" stroke="#fafafa" stroke-width="3" paint-order="stroke">ResUNet</text>
+<rect x="213.5" y="97" width="3" height="24" rx="1.5" fill="#18181b"/>
+<circle cx="182.0" cy="109" r="3.5" fill="#71717a" stroke="#fafafa" stroke-width="1"/>
+<circle cx="203.8" cy="109" r="3.5" fill="#71717a" stroke="#fafafa" stroke-width="1"/>
+<circle cx="216.7" cy="109" r="3.5" fill="#71717a" stroke="#fafafa" stroke-width="1"/>
+<circle cx="226.2" cy="109" r="3.5" fill="#71717a" stroke="#fafafa" stroke-width="1"/>
+<circle cx="247.0" cy="109" r="3.5" fill="#71717a" stroke="#fafafa" stroke-width="1"/>
+<text x="352" y="113.5" text-anchor="end">0.559</text>
+<text x="8" y="137" stroke="#fafafa" stroke-width="3" paint-order="stroke">Attention U-Net</text>
+<rect x="205.1" y="141" width="3" height="24" rx="1.5" fill="#18181b"/>
+<circle cx="201.0" cy="153" r="3.5" fill="#71717a" stroke="#fafafa" stroke-width="1"/>
+<circle cx="201.0" cy="147" r="3.5" fill="#71717a" stroke="#fafafa" stroke-width="1"/>
+<circle cx="205.0" cy="159" r="3.5" fill="#71717a" stroke="#fafafa" stroke-width="1"/>
+<circle cx="211.7" cy="153" r="3.5" fill="#71717a" stroke="#fafafa" stroke-width="1"/>
+<circle cx="215.0" cy="147" r="3.5" fill="#71717a" stroke="#fafafa" stroke-width="1"/>
+<text x="352" y="157.5" text-anchor="end">0.544</text>
+<text x="8" y="181" stroke="#fafafa" stroke-width="3" paint-order="stroke">U-Net (1 conv)</text>
+<rect x="204.6" y="185" width="3" height="24" rx="1.5" fill="#18181b"/>
+<circle cx="184.8" cy="197" r="3.5" fill="#71717a" stroke="#fafafa" stroke-width="1"/>
+<circle cx="192.6" cy="197" r="3.5" fill="#71717a" stroke="#fafafa" stroke-width="1"/>
+<circle cx="211.7" cy="197" r="3.5" fill="#71717a" stroke="#fafafa" stroke-width="1"/>
+<circle cx="219.5" cy="197" r="3.5" fill="#71717a" stroke="#fafafa" stroke-width="1"/>
+<circle cx="221.2" cy="191" r="3.5" fill="#71717a" stroke="#fafafa" stroke-width="1"/>
+<text x="352" y="201.5" text-anchor="end">0.543</text>
+<text x="8" y="225" stroke="#fafafa" stroke-width="3" paint-order="stroke">Depthwise U-Net (1 conv)</text>
+<rect x="192.8" y="229" width="3" height="24" rx="1.5" fill="#18181b"/>
+<circle cx="171.4" cy="241" r="3.5" fill="#71717a" stroke="#fafafa" stroke-width="1"/>
+<circle cx="179.2" cy="241" r="3.5" fill="#71717a" stroke="#fafafa" stroke-width="1"/>
+<circle cx="191.5" cy="241" r="3.5" fill="#71717a" stroke="#fafafa" stroke-width="1"/>
+<circle cx="198.2" cy="241" r="3.5" fill="#71717a" stroke="#fafafa" stroke-width="1"/>
+<circle cx="231.3" cy="241" r="3.5" fill="#71717a" stroke="#fafafa" stroke-width="1"/>
+<text x="352" y="245.5" text-anchor="end">0.522</text>
+<text x="8" y="269" stroke="#fafafa" stroke-width="3" paint-order="stroke">U-Net (2 conv)</text>
+<rect x="172.1" y="273" width="3" height="24" rx="1.5" fill="#18181b"/>
+<circle cx="53.2" cy="285" r="3.5" fill="#71717a" stroke="#fafafa" stroke-width="1"/>
+<circle cx="179.8" cy="285" r="3.5" fill="#71717a" stroke="#fafafa" stroke-width="1"/>
+<circle cx="207.8" cy="285" r="3.5" fill="#71717a" stroke="#fafafa" stroke-width="1"/>
+<circle cx="211.7" cy="279" r="3.5" fill="#71717a" stroke="#fafafa" stroke-width="1"/>
+<circle cx="215.6" cy="285" r="3.5" fill="#71717a" stroke="#fafafa" stroke-width="1"/>
+<text x="352" y="289.5" text-anchor="end">0.485</text>
+<text x="14" y="314" text-anchor="middle" font-size="12" fill="#52525b">0.2</text>
+<text x="70" y="314" text-anchor="middle" font-size="12" fill="#52525b">0.3</text>
+<text x="126" y="314" text-anchor="middle" font-size="12" fill="#52525b">0.4</text>
+<text x="182" y="314" text-anchor="middle" font-size="12" fill="#52525b">0.5</text>
+<text x="238" y="314" text-anchor="middle" font-size="12" fill="#52525b">0.6</text>
+<text x="294" y="314" text-anchor="middle" font-size="12" fill="#52525b">0.7</text>
+<text x="154" y="331" text-anchor="middle" font-size="12" fill="#52525b">Test Dice</text>
+<text x="352" y="18.5" text-anchor="end" font-size="12" fill="#52525b">Mean</text>
+</svg>

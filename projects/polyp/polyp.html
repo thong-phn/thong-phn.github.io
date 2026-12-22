@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Polyp segmentation across hospitals – Thomas Phan</title>
+  <meta name="description" content="Six U-Net variants for polyp segmentation: a 0.92M-parameter model beat one 9× larger on images from an unseen hospital.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;display=swap">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+  <div class="page case-study">
+    <nav>
+      <span class="brand">Thomas Phan</span>
+      <a href="../../index.html">← Back to portfolio</a>
+    </nav>
+
+    <nav class="toc" aria-label="On this page">
+      <p>On this page</p>
+      <a href="#problem">Problem</a>
+      <a href="#models-data">Models &amp; data</a>
+      <a href="#results">Results</a>
+      <a href="#failures">Failure analysis</a>
+      <a href="#learned">What I learned</a>
+      <a href="#next-time">Next time</a>
+      <a href="#references">References</a>
+    </nav>
+
+    <header>
+      <h1>Polyp segmentation across hospitals</h1>
+      <p class="lead">A 0.92M-parameter model beat one 9× larger on images from a hospital it had never seen.</p>
+      <!-- When the repo is public, replace "Code coming soon" with: <a href="https://github.com/thong-phn/REPO-NAME">Code</a> -->
+      <p class="meta">Code coming soon</p>
+    </header>
+
+    <section id="problem">
+      <h2>Problem</h2>
+      <p>Polyp segmentation outlines polyps, pixel by pixel, in colonoscopy images. Models often lose accuracy on images from a center (here, a hospital) that they did not see in training. The question: do bigger networks generalize better?</p>
+    </section>
+
+    <section id="models-data">
+      <h2>Models and data</h2>
+      <p>I compared six variants of U-Net <a href="#references">[3]</a>, a standard segmentation network, from 0.46M to 8.29M parameters, in two settings:</p>
+      <ul>
+        <li><strong>Single-center:</strong> the Kvasir-SEG dataset <a href="#references">[2]</a>, 1000 images split 800/100/100 for training, validation and testing. One run per model.</li>
+        <li><strong>Multi-center:</strong> the PolypGen dataset <a href="#references">[1]</a>, with six centers (C1–C6). C6 is always the test center. The validation center rotates through C1–C5 and the other four are used for training, giving five runs (folds) per model.</li>
+      </ul>
+      <p>Models trained for up to 50 epochs with early stopping, on two NVIDIA T4 GPUs on Kaggle. The score is Dice, the overlap between the predicted and true polyp areas: 1 is perfect, 0 is none.</p>
+    </section>
+
+    <section id="results">
+      <h2>Results</h2>
+      <p>The winner changed. ResUNet, the largest model, won on the single-center data. On the unseen center, the 0.92M depthwise model (which uses lighter, depthwise convolutions) won, with the highest Dice in all five folds. U-Net (2 conv) was the least stable, with one fold at 0.27.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Results table">
+        <table>
+          <thead>
+            <tr><th scope="col">Model</th><th scope="col">Parameters</th><th scope="col">Dice on Kvasir-SEG</th><th scope="col">Dice on unseen center (mean ± SD)</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Depthwise U-Net (1 conv)</th><td>0.46M</td><td>0.711</td><td>0.522 ± 0.037</td></tr>
+            <tr><th scope="row">Depthwise U-Net (2 conv)</th><td>0.92M</td><td>0.744</td><td>0.602 ± 0.016</td></tr>
+            <tr><th scope="row">U-Net (1 conv)</th><td>3.92M</td><td>0.710</td><td>0.543 ± 0.026</td></tr>
+            <tr><th scope="row">Attention U-Net</th><td>4.05M</td><td>0.747</td><td>0.544 ± 0.010</td></tr>
+            <tr><th scope="row">U-Net (2 conv)</th><td>7.85M</td><td>0.735</td><td>0.485 ± 0.110</td></tr>
+            <tr><th scope="row">ResUNet</th><td>8.29M</td><td>0.802</td><td>0.559 ± 0.039</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="meta"><strong>Reading the table:</strong> the two Dice columns use different datasets and training sets, so compare the rankings, not the gap between columns. Kvasir-SEG scores are single runs, and the middle models are too close to rank in either setting. “1 conv” and “2 conv” mean convolutions per block.</p>
+      <p class="meta">Pixel accuracy isn't shown: most pixels are background, so on the unseen center it was 0.936–0.949 for every model.</p>
+      <figure>
+        <img src="fold-dice.svg" width="360" height="340" loading="lazy" alt="Dot plot of test Dice on the unseen center for six models, showing all five folds and the mean, sorted by mean. Depthwise U-Net with 2 convolutions is highest; U-Net with 2 convolutions is lowest, with one fold near 0.27.">
+        <figcaption class="meta"><strong>Figure 1.</strong> Dice on the unseen center (C6) for each of the five folds, and the mean.</figcaption>
+      </figure>
+    </section>
+
+    <section id="failures">
+      <h2>Failure analysis</h2>
+      <p>I looked at the failed images (Dice below 0.5) on C6 for one of the five folds:</p>
+      <ul>
+        <li>Each model failed on 27 to 32 images.</li>
+        <li>Predicting a region in the wrong location was the largest failure type for every model (8–13 images).</li>
+        <li>Every model had exactly 5 false alarms (predicting a polyp where there is none).</li>
+        <li>At least 90% of each model's failures were shared with at least one other model. Changing the architecture mostly changed the type of failure, not which images are hard.</li>
+      </ul>
+      <figure>
+        <a href="predictions-pass.jpg"><img src="predictions-pass.jpg" width="1520" height="860" loading="lazy" alt="Two rows of colonoscopy images, each with the image, the true polyp mask and the predictions of the 2-convolution Depthwise U-Net and ResUNet. Both models find both polyps well."></a>
+        <figcaption class="meta"><strong>Figure 2.</strong> Two polyps both models find well. Columns: image, ground truth, Depthwise U-Net (2 conv), ResUNet. Green: correct polyp pixels; red: false positives; blue: missed polyp pixels. Images: PolypGen <a href="#references">[1]</a>.</figcaption>
+      </figure>
+      <figure>
+        <a href="predictions-fail.jpg"><img src="predictions-fail.jpg" width="1520" height="860" loading="lazy" alt="Two rows of failures by the 2-convolution Depthwise U-Net and ResUNet. In the first, both miss a tiny polyp and mark a bright region elsewhere. In the second, there is no polyp, but both mark a bright, tool-like structure."></a>
+        <figcaption class="meta"><strong>Figure 3.</strong> Shared failures. Top: both models miss a tiny polyp and mark a bright region elsewhere. Bottom: there is no polyp, but both mark a bright, tool-like structure (false alarm). Columns: image, ground truth, Depthwise U-Net (2 conv), ResUNet. Green: correct polyp pixels; red: false positives; blue: missed polyp pixels. Images: PolypGen <a href="#references">[1]</a>.</figcaption>
+      </figure>
+    </section>
+
+    <section id="learned">
+      <h2>What I learned</h2>
+      <ul>
+        <li><strong>More parameters did not mean better generalization.</strong> One possible explanation is that the larger models overfit the training centers.</li>
+        <li><strong>Too little capacity also hurts.</strong> The 0.46M depthwise model scored 0.522 on the unseen center, against 0.602 for the 0.92M one.</li>
+        <li><strong>A good single-center score did not predict the winner</strong> on the unseen center.</li>
+      </ul>
+    </section>
+
+    <section id="next-time">
+      <h2>Next time</h2>
+      <ul>
+        <li><strong>Test every center:</strong> hold out each center in turn, not just C6.</li>
+        <li><strong>Repeat runs:</strong> use different random seeds.</li>
+        <li><strong>Fewer false positives:</strong> test whether pretraining and stronger data augmentation reduce them on bright, specular regions.</li>
+      </ul>
+    </section>
+
+    <section id="references">
+      <h2>References</h2>
+      <ol class="meta">
+        <li>S. Ali et al., “<a href="https://doi.org/10.1038/s41597-023-01981-y">A multi-centre polyp detection and segmentation dataset for generalisability assessment</a>,” <cite>Scientific Data</cite>, vol. 10, 2023. (PolypGen)</li>
+        <li>D. Jha et al., “<a href="https://doi.org/10.1007/978-3-030-37734-2_37">Kvasir-SEG: A segmented polyp dataset</a>,” <cite>International Conference on Multimedia Modeling</cite>, pp. 451–462, 2020.</li>
+        <li>O. Ronneberger, P. Fischer and T. Brox, “U-Net: Convolutional networks for biomedical image segmentation,” <cite>MICCAI</cite>, pp. 234–241, 2015.</li>
+      </ol>
+    </section>
+
+  </div>
+</body>
+</html>
